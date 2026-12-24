@@ -129,6 +129,74 @@
       margin: 0 auto;
     }
 
+    .poster-card {
+      margin: 0;
+    }
+
+    .whatsapp-section {
+      margin-top: clamp(3rem, 8vw, 5rem);
+    }
+
+    .whatsapp-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      background: #f2fff4;
+      border: 1px solid #b9dfc0;
+      border-radius: 1rem;
+      box-shadow: 0 12px 32px rgb(34 110 52 / 9%);
+    }
+
+    .whatsapp-icon {
+      display: block;
+      flex: 0 0 auto;
+      width: clamp(3.5rem, 12vw, 5rem);
+      height: clamp(3.5rem, 12vw, 5rem);
+      object-fit: contain;
+      border-radius: 0.8rem;
+    }
+
+    .whatsapp-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .whatsapp-heading {
+      margin: 0;
+      color: #176b35;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      line-height: 1.25;
+    }
+
+    .whatsapp-content p {
+      margin: 0.45rem 0 0;
+      color: #42644b;
+    }
+
+    .whatsapp-link {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.7rem 1.1rem;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+      background: #16833b;
+      border-radius: 999px;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+
+    .whatsapp-link:hover {
+      background: #0e672d;
+      transform: translateY(-1px);
+    }
+
+    .whatsapp-link:focus-visible {
+      outline: 3px solid #16833b;
+      outline-offset: 4px;
+    }
+
     .video-section {
       margin-top: clamp(3rem, 8vw, 5rem);
     }
@@ -198,12 +266,25 @@
 
       .cover-card,
       .poster-card,
-      .video-card {
+      .video-card,
+      .whatsapp-card {
         border-radius: 0.7rem;
       }
 
       .poster-list {
         gap: 1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .whatsapp-card {
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+
+      .whatsapp-icon {
+        width: 3.25rem;
+        height: 3.25rem;
       }
     }
 
@@ -255,6 +336,20 @@
       </div>
     </section>
 
+    <section class="whatsapp-section" aria-labelledby="whatsapp-heading">
+      <div class="whatsapp-card">
+        <img class="whatsapp-icon" src="whatsapp.jpg" alt="WhatsApp">
+        <div class="whatsapp-content">
+          <h2 class="whatsapp-heading" id="whatsapp-heading">Join us for Bhagavad Gita</h2>
+          <p>Adult &amp; Kids groups — learn, share and grow together.</p>
+          <p>WhatsApp: <a href="tel:+919999999999">9999999999</a></p>
+          <a class="whatsapp-link"
+            href="https://wa.me/919999999999?text=Hare%20Krishna%21%20I%20would%20like%20to%20join%20the%20Bhagavad%20Gita%20group%20for%20adults%20or%20kids."
+            target="_blank" rel="noopener noreferrer">Message us to join</a>
+        </div>
+      </div>
+    </section>
+
     <section class="video-section" aria-labelledby="video-heading">
       <h2 class="section-heading" id="video-heading">Watch the Celebration</h2>
       <p class="section-intro">Enjoy the video here or open it directly on YouTube.</p>
@@ -263,7 +358,7 @@
           <iframe
             src="https://www.youtube-nocookie.com/embed/KYhabp4A_5U"
             title="Hare Krishna Utsav on YouTube"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen>
           </iframe>
